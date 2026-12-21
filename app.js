@@ -1,15 +1,37 @@
 'use strict';
-/* Nearby — simple version. Data is stored in this browser (localStorage). */
+/* Nearby — simple version. Businesses are stored in a shared Supabase database. */
+const SUPABASE_URL = 'https://tqfcvfdhpqfzlwvlrirv.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_20ZNxQOhGsA4_nq_PlsxEg_b9YmI1NK'; // public (publishable) key — safe in the browser
 
 const CATEGORIES = ['Electrical','Plumbing','Auto mechanic','Phone repair','Computer repair & IT','Carpentry','Construction','Welding & metalwork','Painting','Cleaning','Tailoring','Tutoring','Photography & video','Beauty & barber','Furniture','Appliance repair','Moving & transport','Gardening','Catering & food','Freelance & professional','Other'];
 const CITIES = ['Addis Ababa','Adama','Bishoftu','Hawassa','Jimma','Bahir Dar','Dire Dawa','Mekelle','Harar','Woliso','Shashamane','Gondar','Dessie','Debre Birhan','Ambo','Nekemte','Arba Minch','Hosaena','Jijiga','Asella'];
-const KEY = 'nearby_businesses_v1', MINE = 'nearby_mine_v1', REVIEWED = 'nearby_reviewed_v1';
+const REVIEWED = 'nearby_reviewed_v2'; // only remembers, in this browser, which businesses you reviewed
 const PAGE = 9;
 
 const $ = (s) => document.querySelector(s);
 const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { toast('Could not save (browser storage is full or blocked).'); return false; } };
-let businesses = read(KEY, []);
+let businesses = [];
+let loadError = false;
+
+async function api(path, opts = {}) {
+  const res = await fetch(SUPABASE_URL + '/rest/v1/' + path, {
+    ...opts,
+    headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json', ...(opts.headers || {}) },
+  });
+  if (!res.ok) throw new Error((await res.text()) || res.status);
+  return res.status === 201 && opts.headers?.Prefer === 'return=minimal' ? null : res.json();
+}
+const fromRow = (r) => ({ id: r.id, name: r.name, category: r.category, city: r.city, area: r.area || '', phone: r.phone, whatsapp: r.whatsapp || null,
+  description: r.description || '', skills: r.skills || [], price: r.price || '', created: new Date(r.created_at).getTime(),
+  reviews: (r.reviews || []).map((x) => ({ rating: x.rating, comment: x.comment || '', date: new Date(x.created_at).getTime() })) });
+async function loadBusinesses() {
+  try {
+    const rows = await api('businesses?select=*,reviews(rating,comment,created_at)&order=created_at.desc&limit=1000');
+    businesses = rows.map(fromRow); loadError = false;
+  } catch (e) { loadError = true; }
+  refreshCities(); render();
+}
 let shown = PAGE;
 
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.id); toast.id = setTimeout(() => t.classList.remove('show'), 2800); }
@@ -83,7 +105,7 @@ function render() {
   const hasFilter = $('#q').value || $('#category').value || $('#city').value;
   $('#count').textContent = list.length ? `${list.length} business${list.length === 1 ? '' : 'es'} found` : '';
   $('#empty').hidden = list.length > 0;
-  $('#emptyText').textContent = businesses.length === 0 ? 'No businesses have been added yet. Be the first — add yours, or load sample data from the bottom of the page.' : 'Try a different word or clear the filters.';
+  $('#emptyText').textContent = loadError ? 'Could not load businesses. Check your internet connection and refresh the page.' : businesses.length === 0 ? 'No businesses have been added yet. Be the first — add yours!' : 'Try a different word or clear the filters.';
   $('#clear').hidden = !hasFilter;
   $('#more').hidden = list.length <= shown;
 }
@@ -91,21 +113,24 @@ function render() {
 /* ---------- details + reviews ---------- */
 function openDetail(id) {
   const b = businesses.find((x) => x.id === id); if (!b) return;
-  const d = $('#detail'), mine = read(MINE, []).includes(id), reviewed = read(REVIEWED, []).includes(id);
+  const d = $('#detail'), reviewed = read(REVIEWED, []).includes(id);
   let rating = 0;
   const err = el('p', { class: 'error', role: 'alert' });
-  const comment = el('textarea', { rows: 2, maxlength: 400, placeholder: 'Write about your experience (optional)' });
+  const comment = el('textarea', { rows: 2, maxlength: 300, placeholder: 'Write about your experience (optional)' });
   const rateRow = el('div', { class: 'rate', role: 'radiogroup', 'aria-label': 'Your rating' });
   for (let i = 1; i <= 5; i++) rateRow.append(el('button', { type: 'button', 'aria-label': i + ' stars', onclick: () => { rating = i; [...rateRow.children].forEach((c, j) => c.classList.toggle('on', j < i)); } }, '★'));
   const reviewForm = reviewed
-    ? el('p', { class: 'meta' }, 'You already reviewed this business from this browser. Thank you!')
+    ? el('p', { class: 'meta' }, 'You already reviewed this business. Thank you!')
     : el('div', {}, el('h3', {}, 'Leave a review'), rateRow, comment, err,
-        el('button', { class: 'btn', onclick: () => {
+        el('button', { class: 'btn', onclick: async (ev) => {
           if (!rating) { err.textContent = 'Please choose 1 to 5 stars.'; return; }
-          b.reviews = b.reviews || [];
-          b.reviews.unshift({ rating, comment: comment.value.trim().slice(0, 400), date: Date.now() });
-          write(KEY, businesses); write(REVIEWED, [...read(REVIEWED, []), id]);
-          toast('Thanks for your review!'); render(); openDetail(id);
+          const btn = ev.currentTarget; btn.disabled = true; err.textContent = '';
+          try {
+            await api('reviews', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ business_id: id, rating, comment: comment.value.trim().slice(0, 300) }) });
+            write(REVIEWED, [...read(REVIEWED, []), id]);
+            b.reviews.unshift({ rating, comment: comment.value.trim().slice(0, 300), date: Date.now() });
+            toast('Thanks for your review!'); render(); openDetail(id);
+          } catch { err.textContent = 'Could not save your review. Please try again.'; btn.disabled = false; }
         } }, 'Submit review'));
   d.replaceChildren(
     el('div', { class: 'dhead' }, el('h2', {}, b.name), el('button', { class: 'x', 'aria-label': 'Close', onclick: () => d.close() }, '×')),
@@ -118,8 +143,7 @@ function openDetail(id) {
     el('p', { class: 'meta' }, '📞 ' + prettyPhone(b.phone) + ' · Listed ' + new Date(b.created).toLocaleDateString()),
     el('div', { class: 'actions' },
       el('a', { class: 'btn', href: 'tel:' + b.phone }, '📞 Call'),
-      el('a', { class: 'btn wa', href: 'https://wa.me/' + (b.whatsapp || b.phone).replace('+', ''), target: '_blank', rel: 'noopener' }, 'WhatsApp'),
-      mine && el('button', { class: 'btn danger', onclick: () => { if (confirm('Delete this listing? This cannot be undone.')) { businesses = businesses.filter((x) => x.id !== id); write(KEY, businesses); d.close(); render(); toast('Listing deleted.'); } } }, 'Delete my listing')),
+      el('a', { class: 'btn wa', href: 'https://wa.me/' + (b.whatsapp || b.phone).replace('+', ''), target: '_blank', rel: 'noopener' }, 'WhatsApp')),
     el('h3', {}, 'Reviews'),
     ...(b.reviews?.length ? b.reviews.map((r) => el('div', { class: 'review' }, el('div', { class: 'stars' }, '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating)), r.comment && el('p', {}, r.comment), el('p', { class: 'meta' }, new Date(r.date).toLocaleDateString()))) : [el('p', { class: 'meta' }, 'No reviews yet.')]),
     reviewForm);
@@ -127,9 +151,9 @@ function openDetail(id) {
 }
 
 /* ---------- add business ---------- */
-function addBusiness(e) {
+async function addBusiness(e) {
   e.preventDefault();
-  const f = new FormData(e.target), v = (k) => String(f.get(k) || '').trim(), err = $('#addError');
+  const form = e.target, f = new FormData(form), v = (k) => String(f.get(k) || '').trim(), err = $('#addError');
   const phone = normalizePhone(v('phone')), wa = v('whatsapp') ? normalizePhone(v('whatsapp')) : null;
   const fail = (m) => { err.textContent = m; };
   if (v('name').length < 2) return fail('Please enter the business name.');
@@ -139,39 +163,14 @@ function addBusiness(e) {
   if (v('whatsapp') && !wa) return fail('The WhatsApp number is not valid.');
   if (v('description').length < 15) return fail('Please describe your service (at least 15 characters).');
   if (businesses.some((b) => b.phone === phone && b.name.toLowerCase() === v('name').toLowerCase())) return fail('This business is already listed.');
-  const id = 'b' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-  businesses.unshift({ id, name: v('name'), category: v('category'), city: v('city'), area: v('area'), phone, whatsapp: wa, description: v('description'),
-    skills: v('skills').split(',').map((s) => s.trim()).filter(Boolean).slice(0, 10), price: v('price'), created: Date.now(), reviews: [] });
-  if (!write(KEY, businesses)) return;
-  write(MINE, [...read(MINE, []), id]);
-  e.target.reset(); err.textContent = ''; $('#addDialog').close(); toast('Your business is listed!'); refreshCities(); render();
-}
-
-/* ---------- sample data / export / import ---------- */
-function loadSample() {
-  if (businesses.some((b) => b.sample)) return toast('Sample businesses are already loaded.');
-  const S = [
-    ['Sample Electrician', 'Electrical', 'Adama', 'Geda', '+251911000001', 'house wiring, lighting', 'Sample listing: household wiring and repairs.', 'from 300 ETB'],
-    ['Sample Plumber', 'Plumbing', 'Addis Ababa', 'Bole', '+251911000002', 'leak repair, water tanks', 'Sample listing: fixes leaks and installs water tanks.', 'negotiable'],
-    ['Sample Phone Repair', 'Phone repair', 'Hawassa', 'Tabor', '+251911000003', 'screens, batteries', 'Sample listing: phone screen and battery replacement.', 'free estimate'],
-    ['Sample Math Tutor', 'Tutoring', 'Bahir Dar', 'Sefene Selam', '+251911000004', 'mathematics, physics', 'Sample listing: private lessons for high-school students.', '200 ETB per hour'],
-    ['Sample Carpenter', 'Carpentry', 'Jimma', 'Hermata', '+251911000005', 'doors, cabinets', 'Sample listing: doors, windows and cabinets.', ''],
-    ['Sample Tailor', 'Tailoring', 'Dire Dawa', 'Sabian', '+251911000006', 'alterations, dresses', 'Sample listing: custom clothing and alterations.', ''],
-  ].map(([name, category, city, area, phone, skills, description, price], i) => ({ id: 'sample' + i, sample: true, name, category, city, area, phone, whatsapp: null, skills: skills.split(', '), description, price, created: Date.now() - i * 1000, reviews: [] }));
-  businesses = [...S, ...businesses]; write(KEY, businesses); refreshCities(); render(); toast('Sample businesses added (phone numbers are fake).');
-}
-function removeSample() { businesses = businesses.filter((b) => !b.sample); write(KEY, businesses); render(); toast('Sample businesses removed.'); }
-function exportData() {
-  const a = el('a', { href: URL.createObjectURL(new Blob([JSON.stringify(businesses, null, 2)], { type: 'application/json' })), download: 'nearby-data.json' });
-  document.body.append(a); a.click(); a.remove();
-}
-function importData(e) {
-  const file = e.target.files[0]; if (!file) return;
-  file.text().then((t) => {
-    const data = JSON.parse(t); if (!Array.isArray(data)) throw 0;
-    const ids = new Set(businesses.map((b) => b.id)), ok = data.filter((b) => b && b.id && b.name && normalizePhone(b.phone) && !ids.has(b.id));
-    businesses = [...ok, ...businesses]; write(KEY, businesses); refreshCities(); render(); toast(`${ok.length} business(es) imported.`);
-  }).catch(() => toast('That file is not a valid Nearby data file.')).finally(() => { e.target.value = ''; });
+  const btn = form.querySelector('[type=submit]'); if (btn) btn.disabled = true; err.textContent = '';
+  try {
+    await api('businesses', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({
+      name: v('name').slice(0, 80), category: v('category'), city: v('city').slice(0, 40), area: v('area').slice(0, 60), phone, whatsapp: wa,
+      description: v('description').slice(0, 500), skills: v('skills').split(',').map((x) => x.trim()).filter(Boolean).slice(0, 10), price: v('price').slice(0, 60) }) });
+    form.reset(); $('#addDialog').close(); toast('Your business is listed!'); await loadBusinesses();
+  } catch { fail('Could not save your business. Check your internet connection and try again.'); }
+  finally { if (btn) btn.disabled = false; }
 }
 
 /* ---------- setup ---------- */
@@ -192,11 +191,7 @@ function init() {
   ['#openAdd', '#addFromEmpty'].forEach((s) => $(s).addEventListener('click', () => $('#addDialog').showModal()));
   document.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => b.closest('dialog').close()));
   $('#addForm').addEventListener('submit', addBusiness);
-  $('#loadSample').addEventListener('click', loadSample);
-  $('#removeSample').addEventListener('click', removeSample);
-  $('#exportData').addEventListener('click', exportData);
-  $('#importData').addEventListener('change', importData);
-  if (location.protocol === 'file:') $('#storageNote').textContent += ' (You opened the file directly; use the same browser and keep opening the same file to see your data.)';
   render();
+  loadBusinesses();
 }
 init();
