@@ -10,7 +10,7 @@
 <body>
   <header class="top">
     <div class="wrap bar">
-      <a class="logo" href="#" aria-label="Nearby home">📍 Nearby</a>
+      <a class="logo" href="#" aria-label="Nearby home"><i>📍</i>Nearby</a>
       <nav>
         <button class="btn light" id="openAdd">+ Add your business</button>
       </nav>
@@ -19,7 +19,7 @@
 
   <section class="hero">
     <div class="wrap">
-      <h1>Find skilled professionals near you</h1>
+      <h1>Find skilled professionals <em>near you</em></h1>
       <p>Search local businesses and contact them directly by phone or WhatsApp.</p>
       <form id="searchForm" class="search" role="search">
         <input id="q" type="search" placeholder="What do you need? e.g. electrician" aria-label="Search">
@@ -27,8 +27,15 @@
         <input id="city" list="cities" placeholder="City (e.g. Adama)" aria-label="City">
         <datalist id="cities"></datalist>
       </form>
+      <div class="chips" id="chips" aria-label="Popular services"></div>
     </div>
   </section>
+
+  <div class="wrap steps" aria-label="How it works">
+    <div><b>1</b><span><strong>Search</strong><small>Pick a service and your city</small></span></div>
+    <div><b>2</b><span><strong>Compare</strong><small>Read real reviews from customers</small></span></div>
+    <div><b>3</b><span><strong>Contact</strong><small>Call or WhatsApp directly</small></span></div>
+  </div>
 
   <main class="wrap">
     <div class="toolbar">

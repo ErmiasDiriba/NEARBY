@@ -38,7 +38,7 @@ function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.ad
 function el(tag, props = {}, ...kids) {
   const n = document.createElement(tag);
   for (const [k, v] of Object.entries(props)) { if (k === 'class') n.className = v; else if (k.startsWith('on')) n.addEventListener(k.slice(2), v); else if (v !== false && v != null) n.setAttribute(k, v); }
-  kids.flat().forEach((c) => n.append(c?.nodeType ? c : document.createTextNode(c ?? '')));
+  kids.flat().forEach((c) => n.append(c?.nodeType ? c : document.createTextNode(c === false || c == null ? '' : c)));
   return n;
 }
 
@@ -84,12 +84,15 @@ function filtered() {
   return list;
 }
 
+const hue = (s) => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 360, 7);
 function card(b) {
   const wa = b.whatsapp || b.phone;
   return el('article', { class: 'card' },
-    el('h3', {}, el('button', { onclick: () => openDetail(b.id) }, b.name)),
+    el('div', { class: 'chead' },
+      el('div', { class: 'avatar', style: '--h:' + hue(b.name), 'aria-hidden': 'true' }, b.name.trim().charAt(0).toUpperCase()),
+      el('div', {}, el('h3', {}, el('button', { onclick: () => openDetail(b.id) }, b.name)),
+        el('div', { class: 'meta' }, '📍 ' + [b.area, b.city].filter(Boolean).join(', ')))),
     el('div', {}, el('span', { class: 'tag' }, b.category), b.sample && el('span', { class: 'tag sample' }, 'Sample')),
-    el('div', { class: 'meta' }, '📍 ' + [b.area, b.city].filter(Boolean).join(', ')),
     starsEl(b),
     el('p', { class: 'desc' }, b.description.length > 130 ? b.description.slice(0, 130) + '…' : b.description),
     b.price && el('div', { class: 'meta' }, '💰 ' + b.price),
@@ -132,13 +135,13 @@ function openDetail(id) {
             toast('Thanks for your review!'); render(); openDetail(id);
           } catch (ex) { err.textContent = 'Could not save your review. Reason: ' + String(ex.message).slice(0, 220); btn.disabled = false; }
         } }, 'Submit review'));
-  d.replaceChildren(
+  d.replaceChildren(...[
     el('div', { class: 'dhead' }, el('h2', {}, b.name), el('button', { class: 'x', 'aria-label': 'Close', onclick: () => d.close() }, '×')),
     el('div', {}, el('span', { class: 'tag' }, b.category), b.sample && el('span', { class: 'tag sample' }, 'Sample')),
     el('p', { class: 'meta' }, '📍 ' + [b.area, b.city].filter(Boolean).join(', ')),
     starsEl(b),
     el('p', {}, b.description),
-    b.skills?.length && el('p', {}, ...b.skills.map((s) => el('span', { class: 'tag' }, s))),
+    b.skills?.length > 0 && el('p', {}, ...b.skills.map((s) => el('span', { class: 'tag' }, s))),
     b.price && el('p', {}, '💰 ' + b.price),
     el('p', { class: 'meta' }, '📞 ' + prettyPhone(b.phone) + ' · Listed ' + new Date(b.created).toLocaleDateString()),
     el('div', { class: 'actions' },
@@ -146,7 +149,7 @@ function openDetail(id) {
       el('a', { class: 'btn wa', href: 'https://wa.me/' + (b.whatsapp || b.phone).replace('+', ''), target: '_blank', rel: 'noopener' }, 'WhatsApp')),
     el('h3', {}, 'Reviews'),
     ...(b.reviews?.length ? b.reviews.map((r) => el('div', { class: 'review' }, el('div', { class: 'stars' }, '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating)), r.comment && el('p', {}, r.comment), el('p', { class: 'meta' }, new Date(r.date).toLocaleDateString()))) : [el('p', { class: 'meta' }, 'No reviews yet.')]),
-    reviewForm);
+    reviewForm].filter(Boolean));
   if (!d.open) d.showModal();
 }
 
@@ -182,6 +185,10 @@ function init() {
   $('#category').append(...CATEGORIES.map((c) => el('option', { value: c }, c)));
   const sel = $('#addForm [name=category]'); sel.append(el('option', { value: '' }, 'Choose…'), ...CATEGORIES.map((c) => el('option', { value: c }, c)));
   refreshCities();
+  $('#chips').append(...['Electrical','Plumbing','Auto mechanic','Phone repair','Tutoring','Cleaning','Tailoring'].map((c) => el('button', { type: 'button', onclick: (ev) => {
+    const on = $('#category').value === c; $('#category').value = on ? '' : c;
+    document.querySelectorAll('#chips button').forEach((x) => x.classList.remove('on')); if (!on) ev.currentTarget.classList.add('on');
+    shown = PAGE; render(); } }, c)));
   let t; const again = () => { clearTimeout(t); t = setTimeout(() => { shown = PAGE; render(); }, 200); };
   ['#q', '#city'].forEach((s) => $(s).addEventListener('input', again));
   ['#category', '#sort'].forEach((s) => $(s).addEventListener('change', () => { shown = PAGE; render(); }));
