@@ -18,9 +18,11 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <a class="skip" href="#browse">Skip to content</a>
+
   <header class="top">
     <div class="wrap bar">
-      <a class="logo" href="./" aria-label="Nearby home"><i>📍</i>Nearby</a>
+      <a class="logo" href="./" aria-label="Nearby home"><i>📍</i><span>Nearby</span></a>
       <nav class="navbtns">
         <button class="btn light" id="shareBtn" type="button">↗ Share</button>
         <button class="btn" id="openAdd" type="button">+ Add your business</button>
@@ -29,22 +31,32 @@
   </header>
 
   <section class="hero">
-    <div class="wrap">
+    <div class="wrap heroin">
+      <span class="eyebrow">🇪🇹 Made for Ethiopia</span>
       <h1>Find skilled professionals <em>near you</em></h1>
-      <p>Search local businesses and contact them directly by phone or WhatsApp.</p>
+      <p>Search local businesses and contact them directly by phone or WhatsApp. No middleman, no fees.</p>
       <form id="searchForm" class="search" role="search">
-        <input id="q" type="search" placeholder="What do you need? e.g. electrician" aria-label="What service do you need?" autocomplete="off" enterkeyhint="search">
-        <select id="category" aria-label="Category"><option value="">All services</option></select>
-        <input id="city" list="cities" placeholder="City (e.g. Adama)" aria-label="City" autocomplete="off">
-        <datalist id="cities"></datalist>
+        <div class="field f-q">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="search" placeholder="What do you need? e.g. electrician" aria-label="What service do you need?" autocomplete="off" enterkeyhint="search">
+        </div>
+        <div class="field f-c">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <select id="category" aria-label="Category"><option value="">All services</option></select>
+        </div>
+        <div class="field f-t">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <input id="city" list="cities" placeholder="City (e.g. Adama)" aria-label="City" autocomplete="off">
+          <datalist id="cities"></datalist>
+        </div>
       </form>
-      <ul class="trust"><li>✔ Free to use</li><li>✔ Real customer reviews</li><li>✔ Call or WhatsApp directly</li></ul>
+      <ul class="trust"><li>Free to use</li><li>Real customer reviews</li><li>Call or WhatsApp directly</li></ul>
     </div>
   </section>
 
   <main class="wrap">
     <section id="browse" aria-labelledby="browseH">
-      <h2 id="browseH" class="sect">Browse by service</h2>
+      <div class="sechead"><h2 id="browseH" class="sect">Browse by service</h2><p class="sub">Tap a category to see who's available</p></div>
       <div id="tiles" class="tiles"></div>
     </section>
 
@@ -65,12 +77,23 @@
     </div>
     <div id="results" class="grid"></div>
     <div id="empty" class="empty" hidden>
+      <div class="eicon" aria-hidden="true">🔍</div>
       <h2 id="emptyTitle">No businesses found</h2>
       <p id="emptyText">Try a different word or clear the filters.</p>
-      <button class="btn" id="clear" type="button">Clear filters</button>
-      <button class="btn light" id="addFromEmpty" type="button">Add a business</button>
+      <div class="eact">
+        <button class="btn" id="clear" type="button">Clear filters</button>
+        <button class="btn light" id="addFromEmpty" type="button">Add a business</button>
+      </div>
     </div>
     <div class="center"><button class="btn light" id="more" type="button" hidden>Show more</button></div>
+
+    <section class="cta" aria-label="Add your business">
+      <div>
+        <h2>Own a business or offer a skill?</h2>
+        <p>Get found by people in your city. Listing is free and takes a minute.</p>
+      </div>
+      <button class="btn gold" id="ctaAdd" type="button">+ Add your business</button>
+    </section>
   </main>
 
   <footer class="foot">
@@ -90,10 +113,14 @@
       <p class="small">Free. Your listing appears immediately. Your phone number will be public.</p>
       <label>Name or business name *<input name="name" maxlength="80" required></label>
       <label>Service category *<select name="category" required></select></label>
-      <label>City *<input name="city" list="cities" maxlength="40" required></label>
-      <label>Area / neighborhood<input name="area" maxlength="60"></label>
-      <label>Phone number *<input name="phone" type="tel" inputmode="tel" placeholder="0911 23 45 67" required></label>
-      <label>WhatsApp number (if different)<input name="whatsapp" type="tel" inputmode="tel" placeholder="optional"></label>
+      <div class="two">
+        <label>City *<input name="city" list="cities" maxlength="40" required></label>
+        <label>Area / neighborhood<input name="area" maxlength="60"></label>
+      </div>
+      <div class="two">
+        <label>Phone number *<input name="phone" type="tel" inputmode="tel" placeholder="0911 23 45 67" required></label>
+        <label>WhatsApp (if different)<input name="whatsapp" type="tel" inputmode="tel" placeholder="optional"></label>
+      </div>
       <label>Skills (separate with commas)<input name="skills" maxlength="120" placeholder="house wiring, lighting"></label>
       <label>Short description *<textarea name="description" rows="3" maxlength="400" required></textarea></label>
       <label>Price (optional)<input name="price" maxlength="60" placeholder="e.g. from 300 ETB, negotiable, free estimate"></label>
@@ -105,5 +132,6 @@
 
   <div id="toast" role="status" aria-live="polite"></div>
   <script src="nearby.js"></script>
+  <script src="ui.js"></script>
 </body>
 </html>
