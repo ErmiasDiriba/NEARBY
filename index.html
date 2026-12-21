@@ -3,16 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nearby — Find local businesses and skilled workers</title>
-  <meta name="description" content="Find electricians, plumbers, mechanics, tutors and other local professionals near you.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://tqfcvfdhpqfzlwvlrirv.supabase.co; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Nearby — Find local businesses and skilled workers in Ethiopia</title>
+  <meta name="description" content="Find electricians, plumbers, mechanics, tutors and other trusted local professionals near you. Free to search. Call or WhatsApp directly.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Nearby — Find skilled professionals near you">
+  <meta property="og:description" content="Search local businesses and contact them directly by phone or WhatsApp. Free.">
+  <meta property="og:image" content="https://ermiasdiriba.github.io/NEARBY/og.png">
+  <meta property="og:url" content="https://ermiasdiriba.github.io/NEARBY/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0b4f4a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f766e'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle'%3E📍%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="top">
     <div class="wrap bar">
-      <a class="logo" href="#" aria-label="Nearby home"><i>📍</i>Nearby</a>
-      <nav>
-        <button class="btn light" id="openAdd">+ Add your business</button>
+      <a class="logo" href="./" aria-label="Nearby home"><i>📍</i>Nearby</a>
+      <nav class="navbtns">
+        <button class="btn light" id="shareBtn" type="button">↗ Share</button>
+        <button class="btn" id="openAdd" type="button">+ Add your business</button>
       </nav>
     </div>
   </header>
@@ -22,66 +33,71 @@
       <h1>Find skilled professionals <em>near you</em></h1>
       <p>Search local businesses and contact them directly by phone or WhatsApp.</p>
       <form id="searchForm" class="search" role="search">
-        <input id="q" type="search" placeholder="What do you need? e.g. electrician" aria-label="Search">
+        <input id="q" type="search" placeholder="What do you need? e.g. electrician" aria-label="What service do you need?" autocomplete="off" enterkeyhint="search">
         <select id="category" aria-label="Category"><option value="">All services</option></select>
-        <input id="city" list="cities" placeholder="City (e.g. Adama)" aria-label="City">
+        <input id="city" list="cities" placeholder="City (e.g. Adama)" aria-label="City" autocomplete="off">
         <datalist id="cities"></datalist>
       </form>
-      <div class="chips" id="chips" aria-label="Popular services"></div>
+      <ul class="trust"><li>✔ Free to use</li><li>✔ Real customer reviews</li><li>✔ Call or WhatsApp directly</li></ul>
     </div>
   </section>
 
-  <div class="wrap steps" aria-label="How it works">
-    <div><b>1</b><span><strong>Search</strong><small>Pick a service and your city</small></span></div>
-    <div><b>2</b><span><strong>Compare</strong><small>Read real reviews from customers</small></span></div>
-    <div><b>3</b><span><strong>Contact</strong><small>Call or WhatsApp directly</small></span></div>
-  </div>
-
   <main class="wrap">
+    <section id="browse" aria-labelledby="browseH">
+      <h2 id="browseH" class="sect">Browse by service</h2>
+      <div id="tiles" class="tiles"></div>
+    </section>
+
     <div class="toolbar">
-      <p id="count" aria-live="polite"></p>
-      <label>Sort
-        <select id="sort">
-          <option value="new">Newest</option>
-          <option value="rating">Highest rated</option>
-          <option value="reviews">Most reviewed</option>
-          <option value="name">Name A–Z</option>
-        </select>
-      </label>
+      <h2 class="sect" id="resultsH">Latest businesses</h2>
+      <div class="tright">
+        <p id="count" aria-live="polite"></p>
+        <button class="link" id="clearTop" type="button" hidden>✕ Clear filters</button>
+        <label>Sort
+          <select id="sort">
+            <option value="new">Newest</option>
+            <option value="rating">Highest rated</option>
+            <option value="reviews">Most reviewed</option>
+            <option value="name">Name A–Z</option>
+          </select>
+        </label>
+      </div>
     </div>
     <div id="results" class="grid"></div>
     <div id="empty" class="empty" hidden>
-      <h2>No businesses found</h2>
+      <h2 id="emptyTitle">No businesses found</h2>
       <p id="emptyText">Try a different word or clear the filters.</p>
-      <button class="btn" id="clear">Clear filters</button>
-      <button class="btn light" id="addFromEmpty">Add a business</button>
+      <button class="btn" id="clear" type="button">Clear filters</button>
+      <button class="btn light" id="addFromEmpty" type="button">Add a business</button>
     </div>
-    <div class="center"><button class="btn light" id="more" hidden>Show more</button></div>
+    <div class="center"><button class="btn light" id="more" type="button" hidden>Show more</button></div>
   </main>
 
   <footer class="foot">
-    <div class="wrap">
-      <p><strong>Nearby</strong> connects people with local professionals. We do not guarantee the quality or outcome of any service — always check the person's work and agree on the price first.</p>
+    <div class="wrap fgrid">
+      <div><strong class="flogo">📍 Nearby</strong><p>Connecting people with trusted local professionals across Ethiopia. Created by Ermias Diriba Diro.</p><p id="contactLine" class="small"></p></div>
+      <div><h3>Stay safe</h3><p class="small">Check reviews, agree on the price first, and avoid paying in advance. Nearby does not guarantee any service.</p></div>
+      <div><h3>Nearby</h3><ul><li><button class="link" data-info="about" type="button">About</button></li><li><button class="link" data-info="safety" type="button">Safety tips</button></li><li><button class="link" data-info="terms" type="button">Terms of use</button></li><li><button class="link" data-info="privacy" type="button">Privacy</button></li></ul></div>
     </div>
   </footer>
 
-  <!-- Business details -->
   <dialog id="detail"></dialog>
+  <dialog id="info"></dialog>
 
-  <!-- Add business -->
   <dialog id="addDialog">
-    <form id="addForm" novalidate>
+    <form id="addForm" novalidate autocomplete="off">
       <div class="dhead"><h2>Add your business</h2><button type="button" class="x" data-close aria-label="Close">×</button></div>
-      <p class="small">Free. Your listing appears immediately on this website.</p>
+      <p class="small">Free. Your listing appears immediately. Your phone number will be public.</p>
       <label>Name or business name *<input name="name" maxlength="80" required></label>
       <label>Service category *<select name="category" required></select></label>
-      <label>City *<input name="city" list="cities" maxlength="60" required></label>
+      <label>City *<input name="city" list="cities" maxlength="40" required></label>
       <label>Area / neighborhood<input name="area" maxlength="60"></label>
-      <label>Phone number *<input name="phone" inputmode="tel" placeholder="0911 23 45 67" required></label>
-      <label>WhatsApp number (if different)<input name="whatsapp" inputmode="tel" placeholder="optional"></label>
+      <label>Phone number *<input name="phone" type="tel" inputmode="tel" placeholder="0911 23 45 67" required></label>
+      <label>WhatsApp number (if different)<input name="whatsapp" type="tel" inputmode="tel" placeholder="optional"></label>
       <label>Skills (separate with commas)<input name="skills" maxlength="120" placeholder="house wiring, lighting"></label>
       <label>Short description *<textarea name="description" rows="3" maxlength="400" required></textarea></label>
       <label>Price (optional)<input name="price" maxlength="60" placeholder="e.g. from 300 ETB, negotiable, free estimate"></label>
+      <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
       <p class="error" id="addError" role="alert"></p>
       <div class="actions"><button type="button" class="btn light" data-close>Cancel</button><button type="submit" class="btn">Publish listing</button></div>
     </form>
