@@ -55,13 +55,6 @@
   <footer class="foot">
     <div class="wrap">
       <p><strong>Nearby</strong> connects people with local professionals. We do not guarantee the quality or outcome of any service — always check the person's work and agree on the price first.</p>
-      <p class="small" id="storageNote">Businesses are saved in this browser only.</p>
-      <p class="small">
-        <button class="link" id="loadSample">Load sample businesses (for testing)</button> ·
-        <button class="link" id="removeSample">Remove sample businesses</button> ·
-        <button class="link" id="exportData">Export data</button> ·
-        <label class="link">Import data<input id="importData" type="file" accept="application/json" hidden></label>
-      </p>
     </div>
   </footer>
 
@@ -83,7 +76,7 @@
       <label>Short description *<textarea name="description" rows="3" maxlength="400" required></textarea></label>
       <label>Price (optional)<input name="price" maxlength="60" placeholder="e.g. from 300 ETB, negotiable, free estimate"></label>
       <p class="error" id="addError" role="alert"></p>
-      <div class="actions"><button type="button" class="btn light" data-close>Cancel</button><button class="btn">Publish listing</button></div>
+      <div class="actions"><button type="button" class="btn light" data-close>Cancel</button><button type="submit" class="btn">Publish listing</button></div>
     </form>
   </dialog>
 
