@@ -43,7 +43,7 @@ body{margin:0;font:16px/1.6 var(--font);color:var(--text);background:var(--bg);-
 .hero::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;border:60px solid #ffffff0d;pointer-events:none}
 .heroin{position:relative;z-index:1}
 .eyebrow{display:inline-block;background:#ffffff1c;border:1px solid #ffffff30;backdrop-filter:blur(4px);padding:6px 14px;border-radius:999px;font-size:.85rem;font-weight:600;margin-bottom:18px;color:#e4f6f3}
-.hero h1{margin:0 0 14px;font-size:clamp(2.1rem,6.4vw,3.6rem);line-height:1.04;letter-spacing:-.04em;font-weight:800;max-width:15ch}
+.hero h1{margin:0 0 14px;font-size:clamp(2.1rem,6.4vw,3.6rem);line-height:1.04;letter-spacing:-.035em;font-weight:800;max-width:20ch}
 .hero h1 em{font-style:normal;color:var(--accent);position:relative;white-space:nowrap}
 .hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:-.04em;height:.12em;border-radius:99px;background:var(--accent);opacity:.35}
 .hero p{margin:0 0 30px;color:#cfe9e5;font-size:clamp(1rem,2.4vw,1.2rem);max-width:48ch}
