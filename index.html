@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nearby — Find local businesses and skilled workers</title>
+  <meta name="description" content="Find electricians, plumbers, mechanics, tutors and other local professionals near you.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="logo" href="#" aria-label="Nearby home">📍 Nearby</a>
+      <nav>
+        <button class="btn light" id="openAdd">+ Add your business</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <h1>Find skilled professionals near you</h1>
+      <p>Search local businesses and contact them directly by phone or WhatsApp.</p>
+      <form id="searchForm" class="search" role="search">
+        <input id="q" type="search" placeholder="What do you need? e.g. electrician" aria-label="Search">
+        <select id="category" aria-label="Category"><option value="">All services</option></select>
+        <input id="city" list="cities" placeholder="City (e.g. Adama)" aria-label="City">
+        <datalist id="cities"></datalist>
+      </form>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <div class="toolbar">
+      <p id="count" aria-live="polite"></p>
+      <label>Sort
+        <select id="sort">
+          <option value="new">Newest</option>
+          <option value="rating">Highest rated</option>
+          <option value="reviews">Most reviewed</option>
+          <option value="name">Name A–Z</option>
+        </select>
+      </label>
+    </div>
+    <div id="results" class="grid"></div>
+    <div id="empty" class="empty" hidden>
+      <h2>No businesses found</h2>
+      <p id="emptyText">Try a different word or clear the filters.</p>
+      <button class="btn" id="clear">Clear filters</button>
+      <button class="btn light" id="addFromEmpty">Add a business</button>
+    </div>
+    <div class="center"><button class="btn light" id="more" hidden>Show more</button></div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p><strong>Nearby</strong> connects people with local professionals. We do not guarantee the quality or outcome of any service — always check the person's work and agree on the price first.</p>
+      <p class="small" id="storageNote">Businesses are saved in this browser only.</p>
+      <p class="small">
+        <button class="link" id="loadSample">Load sample businesses (for testing)</button> ·
+        <button class="link" id="removeSample">Remove sample businesses</button> ·
+        <button class="link" id="exportData">Export data</button> ·
+        <label class="link">Import data<input id="importData" type="file" accept="application/json" hidden></label>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Business details -->
+  <dialog id="detail"></dialog>
+
+  <!-- Add business -->
+  <dialog id="addDialog">
+    <form id="addForm" novalidate>
+      <div class="dhead"><h2>Add your business</h2><button type="button" class="x" data-close aria-label="Close">×</button></div>
+      <p class="small">Free. Your listing appears immediately on this website.</p>
+      <label>Name or business name *<input name="name" maxlength="80" required></label>
+      <label>Service category *<select name="category" required></select></label>
+      <label>City *<input name="city" list="cities" maxlength="60" required></label>
+      <label>Area / neighborhood<input name="area" maxlength="60"></label>
+      <label>Phone number *<input name="phone" inputmode="tel" placeholder="0911 23 45 67" required></label>
+      <label>WhatsApp number (if different)<input name="whatsapp" inputmode="tel" placeholder="optional"></label>
+      <label>Skills (separate with commas)<input name="skills" maxlength="120" placeholder="house wiring, lighting"></label>
+      <label>Short description *<textarea name="description" rows="3" maxlength="400" required></textarea></label>
+      <label>Price (optional)<input name="price" maxlength="60" placeholder="e.g. from 300 ETB, negotiable, free estimate"></label>
+      <p class="error" id="addError" role="alert"></p>
+      <div class="actions"><button type="button" class="btn light" data-close>Cancel</button><button class="btn">Publish listing</button></div>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
