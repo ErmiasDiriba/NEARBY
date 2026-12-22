@@ -1,0 +1,16 @@
+/* Nearby: show a few services, scroll for the rest. Paste this at the very END of style.css */
+#tiles{
+  max-height:190px !important;      /* about 2 rows on desktop; the rest scrolls */
+  overflow-y:auto !important;
+  overscroll-behavior:contain;
+  padding:6px 8px 26px 2px !important;
+  scrollbar-width:thin;
+  -webkit-overflow-scrolling:touch;
+  border-radius:16px;
+  /* soft fade at the bottom to hint there is more */
+  -webkit-mask-image:linear-gradient(#000 calc(100% - 34px),transparent);
+          mask-image:linear-gradient(#000 calc(100% - 34px),transparent);
+}
+#tiles::-webkit-scrollbar{width:8px}
+#tiles::-webkit-scrollbar-thumb{background:#9fd3cb;border-radius:8px}
+@media(max-width:600px){#tiles{max-height:230px !important}}
