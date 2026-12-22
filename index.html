@@ -25,7 +25,7 @@
       <nav class="navbtns">
         <button class="iconbtn" id="themeBtn" type="button" aria-label="Switch to dark mode" title="Dark / light mode">🌙</button>
         <button class="btn light" id="shareBtn" type="button">↗ Share</button>
-        <button class="btn" id="openAdd" type="button">+ Add your business</button>
+        <button class="btn cta" id="openAdd" data-add type="button">+ Add your business</button>
       </nav>
     </div>
   </header>
@@ -41,6 +41,13 @@
         <datalist id="cities"></datalist>
       </form>
       <ul class="trust"><li>✔ Free to use</li><li>✔ Real customer reviews</li><li>✔ Call or WhatsApp directly</li></ul>
+    </div>
+  </section>
+
+  <section class="wrap" aria-label="List your business">
+    <div class="ctaband">
+      <div><h2>Do you offer a service? <span>Get customers.</span></h2><p>List your business or skill for free in one minute. Customers will call or WhatsApp you directly.</p></div>
+      <button class="btn cta big" data-add type="button">➕ Add your business — it's free</button>
     </div>
   </section>
 
@@ -70,7 +77,7 @@
       <h2 id="emptyTitle">No businesses found</h2>
       <p id="emptyText">Try a different word or clear the filters.</p>
       <button class="btn" id="clear" type="button">Clear filters</button>
-      <button class="btn light" id="addFromEmpty" type="button">Add a business</button>
+      <button class="btn light" id="addFromEmpty" data-add type="button">Add a business</button>
     </div>
     <div class="center"><button class="btn light" id="more" type="button" hidden>Show more</button></div>
   </main>
@@ -104,6 +111,8 @@
       <div class="actions"><button type="button" class="btn light" data-close>Cancel</button><button type="submit" class="btn">Publish listing</button></div>
     </form>
   </dialog>
+
+  <button class="fab" data-add type="button" aria-label="Add your business">➕ Add your business</button>
 
   <div id="toast" role="status" aria-live="polite"></div>
   <script src="nearby.js"></script>
