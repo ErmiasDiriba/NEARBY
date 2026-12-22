@@ -222,7 +222,7 @@ function init() {
   const clearAll = () => { if (!loadErr) { $('#q').value = ''; $('#category').value = ''; $('#city').value = ''; } load(true); };
   $('#clear').addEventListener('click', clearAll); $('#clearTop').addEventListener('click', clearAll);
   $('#more').addEventListener('click', () => load(false));
-  ['#openAdd', '#addFromEmpty'].forEach((s) => $(s).addEventListener('click', () => $('#addDialog').showModal()));
+  document.querySelectorAll('[data-add]').forEach((b) => b.addEventListener('click', () => $('#addDialog').showModal()));
   document.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => b.closest('dialog').close()));
   document.querySelectorAll('[data-info]').forEach((b) => b.addEventListener('click', () => showInfo(b.dataset.info)));
   document.querySelectorAll('dialog').forEach((d) => d.addEventListener('click', (e) => { if (e.target === d) d.close(); }));
