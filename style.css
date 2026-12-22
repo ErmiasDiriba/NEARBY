@@ -155,3 +155,6 @@ dialog p,dialog h2{overflow-wrap:anywhere}
 .ownbtn{width:100%;margin-top:14px}.ownlink{display:block;margin-top:14px;font-size:.9rem}
 .editline{margin:8px 0 0!important}.editline .link{font-size:.92rem}
 #delBtn{margin-right:auto}
+
+.lang { width: auto; max-width: 9.5em; min-height: 40px; padding: 4px 6px; border-radius: 10px; font: inherit; font-size: .9rem; }
+@media (max-width: 560px) { .bar { flex-wrap: wrap; } .navbtns { flex-wrap: wrap; justify-content: flex-end; } }
