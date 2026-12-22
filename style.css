@@ -158,3 +158,11 @@ dialog p,dialog h2{overflow-wrap:anywhere}
 
 .lang { width: auto; max-width: 9.5em; min-height: 40px; padding: 4px 6px; border-radius: 10px; font: inherit; font-size: .9rem; }
 @media (max-width: 560px) { .bar { flex-wrap: wrap; } .navbtns { flex-wrap: wrap; justify-content: flex-end; } }
+.tiles.top6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 600px) { .tiles.top6 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.moresvc { margin-top: 12px; text-align: center; }
+.moresvc summary { display: inline-block; cursor: pointer; list-style: none; padding: 12px 24px; border-radius: 999px; background: var(--brand); color: #fff; font-weight: 600; }
+.moresvc summary::-webkit-details-marker { display: none; }
+.moresvc summary::after { content: " ▾"; }
+.moresvc[open] summary::after { content: " ▴"; }
+.moresvc .tiles { max-height: 320px; overflow-y: auto; overscroll-behavior: contain; padding: 10px; background: var(--surface); border-radius: 18px; box-shadow: 0 12px 30px -18px #00000066; text-align: left; }

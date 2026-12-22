@@ -299,7 +299,9 @@ function init() {
   $('#category').append(...names.map((c) => el('option', { value: c }, t(c))));
   $('#addForm [name=category]').append(el('option', { value: '' }, t('Choose…')), ...names.map((c) => el('option', { value: c }, t(c))));
   $('#cities').replaceChildren(...CITIES.map((c) => el('option', { value: c })));
-  $('#tiles').append(...CATEGORIES.slice(0, 20).map(([c, i]) => el('button', { type: 'button', class: 'tile', onclick: () => { $('#category').value = c; load(true); $('#resultsH').scrollIntoView({ behavior: 'smooth' }); } }, el('span', { 'aria-hidden': 'true' }, i), t(c))));
+  const tile = ([c, i]) => el('button', { type: 'button', class: 'tile', onclick: () => { $('#moreServices').open = false; $('#category').value = c; load(true); $('#resultsH').scrollIntoView({ behavior: 'smooth' }); } }, el('span', { 'aria-hidden': 'true' }, i), t(c));
+  $('#tiles').append(...CATEGORIES.slice(0, 6).map(tile));
+  $('#moreTiles').append(...CATEGORIES.slice(6).map(tile));
   let timer; const again = () => { clearTimeout(timer); timer = setTimeout(() => load(true), 300); };
   ['#city'].forEach((s) => $(s).addEventListener('input', again));
   ['#category', '#sort'].forEach((s) => $(s).addEventListener('change', () => load(true)));
