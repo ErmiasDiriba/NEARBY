@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,8 +13,8 @@
   <meta property="og:image" content="https://ermiasdiriba.github.io/NEARBY/og.png">
   <meta property="og:url" content="https://ermiasdiriba.github.io/NEARBY/">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#0b4f4a">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f766e'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle'%3E📍%3C/text%3E%3C/svg%3E">
+  <meta name="theme-color" content="#050b09">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b3b28'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle'%3E📍%3C/text%3E%3C/svg%3E">
   <script src="nb-theme.js"></script>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -32,28 +32,15 @@
   </header>
 
   <section class="hero">
-    <div class="wrap hero-layout">
-      <div class="hero-copy">
-        <div class="eyebrow"><span></span> YOUR LOCAL SERVICES MARKETPLACE</div>
-        <h1>Good people.<br><em>Great work.</em><br>Right nearby.</h1>
-        <p>Find skilled professionals around you. Compare services, read reviews, and connect directly — no middleman.</p>
-        <form id="searchForm" class="search" role="search">
-          <label class="search-field"><span>WHAT DO YOU NEED?</span><select id="category" aria-label="Category"><option value="">All services</option></select></label>
-          <label class="search-field"><span>WHERE?</span><input id="city" list="cities" placeholder="City (e.g. Adama)" aria-label="City" autocomplete="off"></label>
-          <datalist id="cities"></datalist>
-          <button class="search-submit" type="submit" aria-label="Search services">Search <b>→</b></button>
-        </form>
-        <ul class="trust"><li>✓ Free to use</li><li>✓ Customer reviews</li><li>✓ Direct contact</li></ul>
-      </div>
-      <div class="hero-art" aria-label="Local professionals at work">
-        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
-        <div class="art-title"><span class="live-dot"></span> SKILLS AROUND YOU</div>
-        <div class="worker-card worker-main"><div class="worker-icon electrician">⚡</div><div><strong>Electrician</strong><small>Repairs & installations</small></div><span class="verified">✓</span></div>
-        <div class="worker-card worker-left"><div class="worker-icon plumber">🔧</div><div><strong>Plumber</strong><small>Home maintenance</small></div></div>
-        <div class="worker-card worker-right"><div class="worker-icon mechanic">🛠️</div><div><strong>Mechanic</strong><small>Vehicle services</small></div></div>
-        <div class="art-pin">📍 <span>Trusted skills, closer to home</span></div>
-        <div class="art-spark spark-one">✦</div><div class="art-spark spark-two">✳</div>
-      </div>
+    <div class="wrap">
+      <h1>Find skilled professionals <em>near you</em></h1>
+      <p>Search local businesses and contact them directly by phone or WhatsApp.</p>
+      <form id="searchForm" class="search" role="search">
+        <select id="category" aria-label="Category"><option value="">All services</option></select>
+        <input id="city" list="cities" placeholder="City (e.g. Adama)" aria-label="City" autocomplete="off">
+        <datalist id="cities"></datalist>
+      </form>
+      <ul class="trust"><li>✔ Free to use</li><li>✔ Real customer reviews</li><li>✔ Call or WhatsApp directly</li></ul>
     </div>
   </section>
 
