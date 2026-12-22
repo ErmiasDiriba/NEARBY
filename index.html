@@ -36,7 +36,6 @@
       <h1>Find skilled professionals <em>near you</em></h1>
       <p>Search local businesses and contact them directly by phone or WhatsApp.</p>
       <form id="searchForm" class="search" role="search">
-        <input id="q" type="search" placeholder="What do you need? e.g. electrician" aria-label="What service do you need?" autocomplete="off" enterkeyhint="search">
         <select id="category" aria-label="Category"><option value="">All services</option></select>
         <input id="city" list="cities" placeholder="City (e.g. Adama)" aria-label="City" autocomplete="off">
         <datalist id="cities"></datalist>
@@ -76,7 +75,7 @@
     <div id="results" class="grid"></div>
     <div id="empty" class="empty" hidden>
       <h2 id="emptyTitle">No businesses found</h2>
-      <p id="emptyText">Try a different word or clear the filters.</p>
+      <p id="emptyText">Try another service or city, or clear the filters.</p>
       <button class="btn" id="clear" type="button">Clear filters</button>
       <button class="btn light" id="addFromEmpty" data-add type="button">Add a business</button>
     </div>

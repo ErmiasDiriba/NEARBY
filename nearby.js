@@ -71,17 +71,13 @@ let editing = null;
 /* ---------- state ---------- */
 let items = [], total = null, more = false, loading = false, loadErr = '', seq = 0;
 const clean = (s) => String(s || '').toLowerCase().replace(/[^\p{L}\p{N} -]/gu, ' ').replace(/\s+/g, ' ').trim();
-const hasFilter = () => !!($('#q').value.trim() || $('#category').value || $('#city').value.trim());
+const hasFilter = () => !!($('#category').value || $('#city').value.trim());
 
 function buildQuery(offset) {
   const p = new URLSearchParams();
   p.set('select', COLS);
   const cat = $('#category').value; if (cat) p.set('category', 'eq.' + cat);
   const city = clean($('#city').value); if (city) p.set('or', `(city.ilike.*${city}*,area.ilike.*${city}*)`);
-  const q = clean($('#q').value);
-  const named = !cat && LANG !== 'en' && CATEGORIES.find(([c]) => clean(t(c)) === q);
-  if (named) p.set('category', 'eq.' + named[0]);
-  else q.split(' ').filter(Boolean).slice(0, 6).forEach((w) => p.append('search_text', `ilike.*${w}*`));
   p.set('order', SORTS[$('#sort').value] || SORTS.new);
   p.set('limit', PAGE); p.set('offset', offset);
   return p.toString();
@@ -135,7 +131,7 @@ function render() {
   $('#empty').hidden = !empty;
   if (empty) {
     $('#emptyTitle').textContent = loadErr ? t('Something went wrong') : f ? t('No businesses found') : t('No businesses yet');
-    $('#emptyText').textContent = loadErr || (f ? t('Try a different word, or clear the filters. If you offer this service, add your business for free.') : t('Be the first to add your business!'));
+    $('#emptyText').textContent = loadErr || (f ? t('Try another service or city, or clear the filters. If you offer this service, add your business for free.') : t('Be the first to add your business!'));
     $('#clear').textContent = loadErr ? t('Try again') : t('Clear filters');
     $('#clear').hidden = !loadErr && !f;
   }
@@ -282,7 +278,7 @@ async function addBusiness(e) {
     const { data } = await api('businesses?select=id', { method: 'POST', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ ...fields, edit_hash: await sha256hex(key) }) });
     if (data?.[0]?.id) write(KEYS, { ...savedKeys(), [data[0].id]: key });
     write(POSTS, [...recent, now]); form.reset(); $('#addDialog').close();
-    $('#q').value = ''; $('#category').value = ''; $('#city').value = ''; $('#sort').value = 'new'; load(true); window.scrollTo({ top: 0, behavior: 'smooth' });
+    $('#category').value = ''; $('#city').value = ''; $('#sort').value = 'new'; load(true); window.scrollTo({ top: 0, behavior: 'smooth' });
     showCode(key);
   } catch (ex) { fail(ex.message); } finally { btn.disabled = false; }
 }
@@ -305,10 +301,10 @@ function init() {
   $('#cities').replaceChildren(...CITIES.map((c) => el('option', { value: c })));
   $('#tiles').append(...CATEGORIES.slice(0, 20).map(([c, i]) => el('button', { type: 'button', class: 'tile', onclick: () => { $('#category').value = c; load(true); $('#resultsH').scrollIntoView({ behavior: 'smooth' }); } }, el('span', { 'aria-hidden': 'true' }, i), t(c))));
   let timer; const again = () => { clearTimeout(timer); timer = setTimeout(() => load(true), 300); };
-  ['#q', '#city'].forEach((s) => $(s).addEventListener('input', again));
+  ['#city'].forEach((s) => $(s).addEventListener('input', again));
   ['#category', '#sort'].forEach((s) => $(s).addEventListener('change', () => load(true)));
   $('#searchForm').addEventListener('submit', (e) => { e.preventDefault(); clearTimeout(timer); load(true); document.activeElement?.blur(); });
-  const clearAll = () => { if (!loadErr) { $('#q').value = ''; $('#category').value = ''; $('#city').value = ''; } load(true); };
+  const clearAll = () => { if (!loadErr) { $('#category').value = ''; $('#city').value = ''; } load(true); };
   $('#clear').addEventListener('click', clearAll); $('#clearTop').addEventListener('click', clearAll);
   $('#more').addEventListener('click', () => load(false));
   document.querySelectorAll('[data-add]').forEach((b) => b.addEventListener('click', () => openAdd()));
