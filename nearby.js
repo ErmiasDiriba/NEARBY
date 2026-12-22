@@ -193,7 +193,7 @@ async function addBusiness(e) {
   try {
     await api('businesses', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({
       name: v('name').slice(0, 80), category: v('category'), city: v('city').slice(0, 40), area: v('area').slice(0, 60), phone, whatsapp: wa,
-      description: v('description').slice(0, 500), skills: v('skills').split(',').map((x) => x.trim().slice(0, 30)).filter(Boolean).slice(0, 10), price: v('price').slice(0, 60) }) });
+      description: v('description').slice(0, 250), skills: v('skills').split(',').map((x) => x.trim().slice(0, 30)).filter(Boolean).slice(0, 10), price: v('price').slice(0, 60) }) });
     write(POSTS, [...recent, now]); form.reset(); $('#addDialog').close(); toast('Your business is listed!');
     $('#q').value = ''; $('#category').value = ''; $('#city').value = ''; $('#sort').value = 'new'; load(true); window.scrollTo({ top: 0, behavior: 'smooth' });
   } catch (ex) { fail(ex.message); } finally { btn.disabled = false; }
@@ -228,6 +228,13 @@ function init() {
   document.querySelectorAll('dialog').forEach((d) => d.addEventListener('click', (e) => { if (e.target === d) d.close(); }));
   $('#addForm').addEventListener('submit', addBusiness);
   $('#shareBtn').addEventListener('click', share);
+  const ta = $('#addForm [name=description]'), cnt = $('#descCount');
+  const upd = () => { cnt.textContent = ta.value.length + ' / 250'; cnt.classList.toggle('warn', ta.value.length >= 240); };
+  ta.addEventListener('input', upd); $('#addForm').addEventListener('reset', () => setTimeout(upd));
+  const tb = $('#themeBtn'), root = document.documentElement;
+  const paint = () => { const dark = root.dataset.theme === 'dark'; tb.textContent = dark ? '☀️' : '🌙'; tb.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode'); document.querySelector('meta[name=theme-color]')?.setAttribute('content', dark ? '#0b1413' : '#0b4f4a'); };
+  tb.addEventListener('click', () => { const next = root.dataset.theme === 'dark' ? 'light' : 'dark'; root.dataset.theme = next; try { localStorage.setItem('nearby_theme', next); } catch { /* ignore */ } paint(); });
+  paint();
   const cl = $('#contactLine');
   if (CONTACT_PHONE && safePhone(CONTACT_PHONE)) cl.append('Contact: ', el('a', { href: 'tel:' + CONTACT_PHONE }, prettyPhone(CONTACT_PHONE)), ' ');
   if (/^https:\/\/(www\.)?(facebook\.com|fb\.com)\//.test(CONTACT_FACEBOOK)) cl.append(el('a', { href: CONTACT_FACEBOOK, target: '_blank', rel: 'noopener noreferrer' }, 'Facebook'));
