@@ -2,6 +2,7 @@
 /* Languages: English (default), Amharic, Afaan Oromoo. Each entry is 'English': [Amharic, Oromo]. */
 const LANGS = { en: 'English', am: 'አማርኛ', om: 'Afaan Oromoo' };
 const STRINGS = {
+  "More services": ["ተጨማሪ አገልግሎቶች", "Tajaajila dabalataa"],
   "Share": ["አጋራ", "Qoodi"],
   "↗ Share": ["↗ አጋራ", "↗ Qoodi"],
   "+ Add your business": ["+ ንግድዎን ይጨምሩ", "+ Daldala keessan galchaa"],

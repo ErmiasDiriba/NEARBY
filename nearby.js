@@ -321,7 +321,7 @@ function init() {
   const upd = () => { cnt.textContent = ta.value.length + ' / 250'; cnt.classList.toggle('warn', ta.value.length >= 240); };
   ta.addEventListener('input', upd); $('#addForm').addEventListener('reset', () => setTimeout(upd));
   const tb = $('#themeBtn'), root = document.documentElement;
-  const paint = () => { const dark = root.dataset.theme === 'dark'; tb.textContent = dark ? '☀️' : '🌙'; tb.setAttribute('aria-label', dark ? t('Switch to light mode') : t('Switch to dark mode')); document.querySelector('meta[name=theme-color]')?.setAttribute('content', dark ? '#0b1413' : '#0b4f4a'); };
+  const paint = () => { const dark = root.dataset.theme === 'dark'; tb.textContent = dark ? '☀️' : '🌙'; tb.setAttribute('aria-label', dark ? t('Switch to light mode') : t('Switch to dark mode')); document.querySelector('meta[name=theme-color]')?.setAttribute('content', dark ? '#17100c' : '#4a2c20'); };
   tb.addEventListener('click', () => { const next = root.dataset.theme === 'dark' ? 'light' : 'dark'; root.dataset.theme = next; try { localStorage.setItem('nearby_theme', next); } catch { /* ignore */ } paint(); });
   paint();
   const cl = $('#contactLine');
