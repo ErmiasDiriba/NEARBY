@@ -1,0 +1,34 @@
+/* Popular services + scrollable "More services" dropdown */
+#tiles.svc-host{display:block!important;overflow:visible!important;grid-template-columns:none!important}
+.svc{position:relative}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
+.svc-tile{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;background:var(--card,#fff);color:var(--text,#10201e);border:1px solid var(--line,#e0e8e6);border-radius:14px;padding:12px 14px;font-weight:600;font-size:.93rem;line-height:1.25;transition:.2s ease}
+.svc-tile .svc-ic{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:11px;background:var(--tint,#e1f3f0);font-size:1.25rem}
+.svc-tile:hover{border-color:#9fd3cb;transform:translateY(-2px);box-shadow:var(--shadow,0 8px 24px -12px #0a2a2633)}
+.svc-tile:focus-visible,.svc-item:focus-visible,.svc-head input:focus-visible,.svc-x:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+.svc-more{border:2px dashed var(--accent,#f4b400);background:linear-gradient(135deg,var(--tint,#e1f3f0),var(--card,#fff))}
+.svc-more .svc-ic{background:var(--accent,#f4b400);color:#2b2100;font-weight:800}
+.svc-caret{margin-left:auto;transition:transform .2s ease}.svc-more.open .svc-caret{transform:rotate(180deg)}
+.svc-panel{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:30;background:var(--card,#fff);color:var(--text,#10201e);border:1px solid var(--line,#e0e8e6);border-radius:18px;box-shadow:0 24px 60px -20px #000a;overflow:hidden;animation:svcpop .2s ease}
+@keyframes svcpop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.svc-head{display:flex;gap:8px;padding:12px;border-bottom:1px solid var(--line,#e0e8e6);background:var(--card,#fff)}
+.svc-head input{flex:1;min-width:0;padding:11px 12px;border:1px solid var(--line,#e0e8e6);border-radius:12px;font:inherit;background:var(--surface2,#f3f7f6);color:inherit}
+.svc-x{all:unset;cursor:pointer;font-size:1.6rem;line-height:1;padding:0 12px;border-radius:10px;color:var(--muted,#5a6c69)}.svc-x:hover{background:var(--surface2,#f3f7f6)}
+.svc-list{max-height:340px;overflow-y:auto;overscroll-behavior:contain;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px;padding:8px;scrollbar-width:thin}
+.svc-item{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;font-weight:600;font-size:.95rem}
+.svc-item .svc-ic{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--tint,#e1f3f0);flex:none}
+.svc-item:hover{background:var(--tint,#e1f3f0)}
+.svc-none{grid-column:1/-1;margin:14px;text-align:center;color:var(--muted,#5a6c69)}
+.svc-panel[hidden],.svc-backdrop[hidden],.svc-item[hidden],.svc-none[hidden]{display:none!important}
+@media(max-width:600px){
+  .svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .svc-tile{padding:10px;font-size:.85rem;gap:8px;min-width:0;overflow-wrap:anywhere}.svc-tile .svc-ic{width:34px;height:34px}
+  .svc-more{grid-column:1/-1;justify-content:flex-start;font-size:.95rem}
+  .svc-backdrop{position:fixed;inset:0;z-index:29;background:#000a}
+  .svc-panel{position:fixed;left:0;right:0;bottom:0;top:auto;max-height:78vh;display:flex;flex-direction:column;border-radius:22px 22px 0 0;animation:svcup .25s ease}
+  .svc-list{max-height:none;flex:1;grid-template-columns:1fr;padding-bottom:24px}
+  .svc-item{padding:13px 12px;font-size:1rem}
+  body.svc-lock{overflow:hidden}
+}
+@keyframes svcup{from{transform:translateY(40px);opacity:.6}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.svc-panel{animation:none}.svc-tile,.svc-caret{transition:none}}
