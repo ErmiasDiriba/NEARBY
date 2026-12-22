@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://tqfcvfdhpqfzlwvlrirv.supabase.co; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://tqfcvfdhpqfzlwvlrirv.supabase.co; connect-src https://tqfcvfdhpqfzlwvlrirv.supabase.co; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Nearby — Find local businesses and skilled workers in Ethiopia</title>
   <meta name="description" content="Find electricians, plumbers, mechanics, tutors and other trusted local professionals near you. Free to search. Call or WhatsApp directly.">
@@ -125,6 +125,14 @@
       <div class="two">
         <label>Phone number *<input name="phone" type="tel" inputmode="tel" placeholder="0911 23 45 67" required></label>
         <label>WhatsApp (if different)<input name="whatsapp" type="tel" inputmode="tel" placeholder="optional"></label>
+      </div>
+      <div class="photo-pick">
+        <div class="photo-prev" id="photoPrev" aria-hidden="true">📷</div>
+        <label>Profile photo (optional)
+          <input type="file" id="photo" accept="image/jpeg,image/png,image/webp">
+          <span class="small hint">A clear photo of you or your work. It is shrunk automatically and shown publicly.</span>
+        </label>
+        <button type="button" class="link" id="photoClear" hidden>Remove photo</button>
       </div>
       <label>Skills (separate with commas)<input name="skills" maxlength="120" placeholder="house wiring, lighting"></label>
       <label>Short description *<textarea name="description" rows="3" maxlength="400" required></textarea></label>

@@ -205,3 +205,15 @@ dialog input:focus,dialog select:focus,dialog textarea:focus{border-color:var(--
 [data-theme="dark"] .cshare{color:#7fe0d4}
 .shares{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0 4px}
 .btn.sm{padding:7px 13px;font-size:.88rem;border-radius:11px}
+
+/* ---------- profile photos ---------- */
+.avatar{position:relative;overflow:hidden}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--soft)}
+.dhead .avatar{width:64px;height:64px;border-radius:18px;font-size:1.7rem}
+.photo-pick{display:grid;grid-template-columns:76px 1fr;gap:0 14px;align-items:center;margin:13px 0}
+.photo-pick label{margin:0}
+.photo-pick .link{grid-column:2;font-size:.88rem;justify-self:start}
+.photo-prev{width:76px;height:76px;border-radius:20px;background:var(--soft);border:2px dashed #9fd3cb;display:grid;place-items:center;font-size:1.8rem;overflow:hidden}
+.photo-prev img{width:100%;height:100%;object-fit:cover;display:block}
+.hint{display:block;margin-top:5px;font-weight:400;color:var(--muted)}
+dialog input[type=file]{padding:9px;font-size:.88rem}

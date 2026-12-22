@@ -7,7 +7,7 @@ const CONTACT_FACEBOOK = '';  // optional: your Facebook page address, e.g. 'htt
 const CATEGORIES = [['Electrical','⚡'],['Plumbing','🚰'],['Auto mechanic','🔧'],['Phone repair','📱'],['Computer repair & IT','💻'],['Carpentry','🪚'],['Construction','🏗️'],['Welding & metalwork','🛠️'],['Painting','🎨'],['Cleaning','🧹'],['Tailoring','🧵'],['Tutoring','📚'],['Photography & video','📷'],['Beauty & barber','💈'],['Furniture','🛋️'],['Appliance repair','🔌'],['Moving & transport','🚚'],['Gardening','🌿'],['Catering & food','🍲'],['Freelance & professional','💼'],['Other','✨']];
 const CITIES = ['Addis Ababa','Adama','Bishoftu','Hawassa','Jimma','Bahir Dar','Dire Dawa','Mekelle','Harar','Woliso','Shashamane','Gondar','Dessie','Debre Birhan','Ambo','Nekemte','Arba Minch','Hosaena','Jijiga','Asella'];
 const PAGE = 12, REVIEWED = 'nearby_reviewed_v2', POSTS = 'nearby_posts_v1';
-const COLS = 'id,name,category,city,area,phone,whatsapp,description,skills,price,created_at,avg_rating,review_count';
+let COLS = 'id,name,category,city,area,phone,whatsapp,description,skills,price,created_at,avg_rating,review_count,photo';
 const SORTS = { new: 'created_at.desc', rating: 'avg_rating.desc,review_count.desc', reviews: 'review_count.desc', name: 'name.asc' };
 const INFO = {
   about: ['About Nearby', ['Nearby is a free directory that helps people in Ethiopia find skilled local professionals and contact them directly by phone or WhatsApp.', 'Anyone can list their service for free. Customers can leave honest reviews. Nearby does not take payments and is not a party to any agreement between a customer and a professional.']],
@@ -36,7 +36,7 @@ async function api(path, opts = {}) {
   if (!res.ok) {
     let m = '';
     try { const j = await res.json(); m = j.code === 'P0001' ? j.message : j.code === '23505' ? 'This business is already listed.' : j.code === '23514' ? 'Some details are not valid. Please check the form.' : ''; } catch { /* ignore */ }
-    throw new Error(m || 'Something went wrong. Please try again in a moment.');
+    throw Object.assign(new Error(m || 'Something went wrong. Please try again in a moment.'), { status: res.status });
   }
   const range = res.headers.get('content-range'), total = range && /\/(\d+)$/.exec(range);
   return { data: res.status === 204 || opts.headers?.Prefer === 'return=minimal' ? null : await res.json(), count: total ? +total[1] : null };
@@ -83,13 +83,25 @@ async function load(reset) {
     items = reset ? data : [...items, ...data];
     if (count != null) total = count;
     more = total != null ? items.length < total : data.length === PAGE;
-  } catch (e) { if (my !== seq) return; loadErr = e.message; }
+  } catch (e) {
+    if (my !== seq) return;
+    if (e.status === 400 && COLS.includes(',photo')) { COLS = COLS.replace(',photo', ''); loading = false; return load(reset); } // photos not set up in the database yet
+    loadErr = e.message;
+  }
   loading = false; render();
 }
 
 /* ---------- display ---------- */
 const hue = (s) => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 360, 7);
-function avatar(name) { const a = el('div', { class: 'avatar', 'aria-hidden': 'true' }, name.trim().charAt(0).toUpperCase()); a.style.setProperty('--h', hue(name)); return a; }
+const PHOTO_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.jpg$/;
+const photoUrl = (p) => (PHOTO_RE.test(p || '') ? `${SUPABASE_URL}/storage/v1/object/public/avatars/${p}` : null);
+function avatar(name, photo) {
+  const a = el('div', { class: 'avatar', 'aria-hidden': 'true' }, name.trim().charAt(0).toUpperCase());
+  a.style.setProperty('--h', hue(name));
+  const u = photoUrl(photo);
+  if (u) { const img = el('img', { src: u, alt: '', loading: 'lazy', decoding: 'async' }); img.addEventListener('error', () => img.remove()); a.append(img); }
+  return a;
+}
 function starsEl(b) {
   const n = b.review_count, avg = Number(b.avg_rating);
   if (!n) return el('span', { class: 'meta' }, 'No reviews yet');
@@ -130,7 +142,7 @@ async function openFromHash() {
 function card(b) {
   const d = b.description || '';
   return el('article', { class: 'card', onclick: (e) => { if (!e.target.closest('a')) openDetail(b); } },
-    el('div', { class: 'chead' }, avatar(b.name),
+    el('div', { class: 'chead' }, avatar(b.name, b.photo),
       el('div', {}, el('h3', {}, el('button', { type: 'button', onclick: (e) => { e.stopPropagation(); openDetail(b); } }, b.name)), el('div', { class: 'meta' }, '📍 ' + [b.area, b.city].filter(Boolean).join(', '))),
       el('button', { type: 'button', class: 'cshare', 'aria-label': 'Share ' + b.name, title: 'Share', onclick: (e) => { e.stopPropagation(); nativeShare(b); } }, '↗')),
     el('div', {}, el('span', { class: 'tag' }, b.category)), starsEl(b),
@@ -184,7 +196,7 @@ async function openDetail(b) {
       catch (ex) { toast(ex.message); ev.currentTarget.disabled = false; }
     } }, 'Send report'));
   d.replaceChildren(
-    el('div', { class: 'dhead' }, el('div', { class: 'chead' }, avatar(b.name), el('h2', {}, b.name)), el('button', { type: 'button', class: 'x', 'aria-label': 'Close', onclick: () => d.close() }, '×')),
+    el('div', { class: 'dhead' }, el('div', { class: 'chead' }, avatar(b.name, b.photo), el('h2', {}, b.name)), el('button', { type: 'button', class: 'x', 'aria-label': 'Close', onclick: () => d.close() }, '×')),
     el('div', {}, el('span', { class: 'tag' }, b.category)),
     el('p', { class: 'meta' }, '📍 ' + [b.area, b.city].filter(Boolean).join(', ')), starsEl(b),
     el('p', {}, b.description),
@@ -200,6 +212,32 @@ async function openDetail(b) {
     revBox.replaceChildren(...(data.length ? data.map((r) => el('div', { class: 'review' }, el('div', { class: 'stars' }, '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating)), r.comment && el('p', {}, r.comment), el('p', { class: 'meta' }, new Date(r.created_at).toLocaleDateString()))) : [el('p', { class: 'meta' }, 'No reviews yet.')]));
   } catch { revBox.replaceChildren(el('p', { class: 'meta' }, 'Could not load reviews.')); }
 }
+
+/* ---------- profile photo (shrunk in the browser before upload) ---------- */
+let photoBlob = null;
+async function shrinkPhoto(file) {
+  if (!/^image\/(jpeg|png|webp)$/.test(file.type)) throw new Error('Please choose a JPG, PNG or WebP photo.');
+  if (file.size > 15e6) throw new Error('That photo is too large. Please choose one under 15 MB.');
+  let bmp; try { bmp = await createImageBitmap(file); } catch { throw new Error('Could not read this photo. Please try another one.'); }
+  const S = 360, side = Math.min(bmp.width, bmp.height), c = document.createElement('canvas');
+  c.width = c.height = S;
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, S, S);
+  g.drawImage(bmp, (bmp.width - side) / 2, (bmp.height - side) / 2, side, side, 0, 0, S, S);
+  if (bmp.close) bmp.close();
+  const toBlob = (q) => new Promise((r) => c.toBlob(r, 'image/jpeg', q));
+  let blob = await toBlob(0.82); if (blob && blob.size > 140000) blob = await toBlob(0.6);
+  if (!blob || blob.size > 150000) throw new Error('Could not shrink this photo. Please try another one.');
+  return { blob, preview: c.toDataURL('image/jpeg', 0.7) };
+}
+async function uploadPhoto(blob) {
+  const name = crypto.randomUUID() + '.jpg';
+  let res;
+  try { res = await fetch(SUPABASE_URL + '/storage/v1/object/avatars/' + name, { method: 'POST', headers: { apikey: SUPABASE_KEY, 'Content-Type': 'image/jpeg' }, body: blob }); }
+  catch { throw new Error('Could not upload the photo. Please check your internet connection.'); }
+  if (!res.ok) throw new Error(`The photo could not be uploaded (code ${res.status}). You can remove it and list without a photo.`);
+  return name;
+}
+function resetPhoto() { photoBlob = null; $('#photo').value = ''; $('#photoPrev').replaceChildren('📷'); $('#photoClear').hidden = true; }
 
 /* ---------- add business ---------- */
 async function addBusiness(e) {
@@ -219,9 +257,10 @@ async function addBusiness(e) {
   if (recent.some((t) => now - t < 20000)) return fail('Please wait a few seconds before adding another business.');
   const btn = form.querySelector('[type=submit]'); btn.disabled = true; err.textContent = '';
   try {
+    const photo = photoBlob ? await uploadPhoto(photoBlob) : null;
     await api('businesses', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({
       name: v('name').slice(0, 80), category: v('category'), city: v('city').slice(0, 40), area: v('area').slice(0, 60), phone, whatsapp: wa,
-      description: v('description').slice(0, 500), skills: v('skills').split(',').map((x) => x.trim().slice(0, 30)).filter(Boolean).slice(0, 10), price: v('price').slice(0, 60) }) });
+      description: v('description').slice(0, 500), skills: v('skills').split(',').map((x) => x.trim().slice(0, 30)).filter(Boolean).slice(0, 10), price: v('price').slice(0, 60), ...(photo ? { photo } : {}) }) });
     write(POSTS, [...recent, now]); form.reset(); $('#addDialog').close(); toast('Your business is listed!');
     $('#q').value = ''; $('#category').value = ''; $('#city').value = ''; $('#sort').value = 'new'; load(true); window.scrollTo({ top: 0, behavior: 'smooth' });
   } catch (ex) { fail(ex.message); } finally { btn.disabled = false; }
@@ -255,6 +294,15 @@ function init() {
   document.querySelectorAll('[data-info]').forEach((b) => b.addEventListener('click', () => showInfo(b.dataset.info)));
   document.querySelectorAll('dialog').forEach((d) => d.addEventListener('click', (e) => { if (e.target === d) d.close(); }));
   $('#addForm').addEventListener('submit', addBusiness);
+  $('#addForm').addEventListener('reset', () => setTimeout(resetPhoto));
+  $('#photoClear').addEventListener('click', resetPhoto);
+  $('#photo').addEventListener('change', async (e) => {
+    const f = e.target.files[0], err = $('#addError'); if (!f) return resetPhoto();
+    try {
+      const { blob, preview } = await shrinkPhoto(f); photoBlob = blob; err.textContent = '';
+      $('#photoPrev').replaceChildren(el('img', { src: preview, alt: 'Your photo preview' })); $('#photoClear').hidden = false;
+    } catch (ex) { resetPhoto(); err.textContent = ex.message; }
+  });
   $('#shareBtn').addEventListener('click', share);
   const cl = $('#contactLine');
   if (CONTACT_PHONE && safePhone(CONTACT_PHONE)) cl.append('Contact: ', el('a', { href: 'tel:' + CONTACT_PHONE }, prettyPhone(CONTACT_PHONE)), ' ');
