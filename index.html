@@ -46,7 +46,7 @@
 
   <section class="wrap" aria-label="List your business">
     <div class="ctaband">
-      <div><h2>Do you offer a service? <span>Get customers.</span></h2><p>List your business or skill for free in one minute. Customers will call or WhatsApp you directly.</p></div>
+      <div><h2>Do you offer a service? <span>Get customers.</span></h2><p>List your business or skill for free in one minute. Customers will call or WhatsApp you directly.</p><p class="editline"><button class="link" data-edit type="button">Already listed? Edit your business</button></p></div>
       <button class="btn cta big" data-add type="button">➕ Add your business — it's free</button>
     </div>
   </section>
@@ -86,7 +86,7 @@
     <div class="wrap fgrid">
       <div><strong class="flogo">📍 Nearby</strong><p>Connecting people with trusted local professionals across Ethiopia.</p><p id="contactLine" class="small"></p></div>
       <div><h3>Stay safe</h3><p class="small">Check reviews, agree on the price first, and avoid paying in advance. Nearby does not guarantee any service.</p></div>
-      <div><h3>Nearby</h3><ul><li><button class="link" data-info="about" type="button">About</button></li><li><button class="link" data-info="safety" type="button">Safety tips</button></li><li><button class="link" data-info="terms" type="button">Terms of use</button></li><li><button class="link" data-info="privacy" type="button">Privacy</button></li></ul></div>
+      <div><h3>Nearby</h3><ul><li><button class="link" data-edit type="button">Edit my business</button></li><li><button class="link" data-info="about" type="button">About</button></li><li><button class="link" data-info="safety" type="button">Safety tips</button></li><li><button class="link" data-info="terms" type="button">Terms of use</button></li><li><button class="link" data-info="privacy" type="button">Privacy</button></li></ul></div>
     </div>
   </footer>
 
@@ -95,8 +95,8 @@
 
   <dialog id="addDialog">
     <form id="addForm" novalidate autocomplete="off">
-      <div class="dhead"><h2>Add your business</h2><button type="button" class="x" data-close aria-label="Close">×</button></div>
-      <p class="small">Free. Your listing appears immediately. Your phone number will be public.</p>
+      <div class="dhead"><h2 id="addTitle">Add your business</h2><button type="button" class="x" data-close aria-label="Close">×</button></div>
+      <p class="small" id="addNote">Free. Your listing appears immediately. Your phone number will be public. You will get a private code to edit it later.</p>
       <label>Name or business name *<input name="name" maxlength="80" required></label>
       <label>Service category *<select name="category" required></select></label>
       <label>City *<input name="city" list="cities" maxlength="40" required></label>
@@ -108,7 +108,7 @@
       <label>Price (optional)<input name="price" maxlength="60" placeholder="e.g. from 300 ETB, negotiable, free estimate"></label>
       <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
       <p class="error" id="addError" role="alert"></p>
-      <div class="actions"><button type="button" class="btn light" data-close>Cancel</button><button type="submit" class="btn">Publish listing</button></div>
+      <div class="actions"><button type="button" class="btn danger" id="delBtn" hidden>Delete</button><button type="button" class="btn light" data-close>Cancel</button><button type="submit" class="btn" id="addSubmit">Publish listing</button></div>
     </form>
   </dialog>
 

@@ -150,3 +150,8 @@ dialog p,dialog h2{overflow-wrap:anywhere}
   body{padding-bottom:84px}
 }
 @media(max-width:700px){.bar .btn.cta{display:none}}.bar .btn.cta{white-space:nowrap}
+
+.codebox{font:700 1.35rem/1.3 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;text-align:center;background:var(--surface2);border:2px dashed var(--accent);border-radius:14px;padding:18px 10px;margin:14px 0;user-select:all;overflow-wrap:anywhere}
+.ownbtn{width:100%;margin-top:14px}.ownlink{display:block;margin-top:14px;font-size:.9rem}
+.editline{margin:8px 0 0!important}.editline .link{font-size:.92rem}
+#delBtn{margin-right:auto}
