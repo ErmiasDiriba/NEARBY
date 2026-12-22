@@ -234,7 +234,10 @@ async function uploadPhoto(blob) {
   let res;
   try { res = await fetch(SUPABASE_URL + '/storage/v1/object/avatars/' + name, { method: 'POST', headers: { apikey: SUPABASE_KEY, 'Content-Type': 'image/jpeg' }, body: blob }); }
   catch { throw new Error('Could not upload the photo. Please check your internet connection.'); }
-  if (!res.ok) throw new Error(`The photo could not be uploaded (code ${res.status}). You can remove it and list without a photo.`);
+  if (!res.ok) {
+    let why = ''; try { const j = await res.json(); why = String(j.message || j.error || '').slice(0, 120); } catch { /* ignore */ }
+    throw new Error(`The photo could not be uploaded (code ${res.status}${why ? ': ' + why : ''}). You can remove it and list without a photo.`);
+  }
   return name;
 }
 function resetPhoto() { photoBlob = null; $('#photo').value = ''; $('#photoPrev').replaceChildren('📷'); $('#photoClear').hidden = true; }
