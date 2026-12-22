@@ -32,15 +32,28 @@
   </header>
 
   <section class="hero">
-    <div class="wrap">
-      <h1>Find skilled professionals <em>near you</em></h1>
-      <p>Search local businesses and contact them directly by phone or WhatsApp.</p>
-      <form id="searchForm" class="search" role="search">
-        <select id="category" aria-label="Category"><option value="">All services</option></select>
-        <input id="city" list="cities" placeholder="City (e.g. Adama)" aria-label="City" autocomplete="off">
-        <datalist id="cities"></datalist>
-      </form>
-      <ul class="trust"><li>✔ Free to use</li><li>✔ Real customer reviews</li><li>✔ Call or WhatsApp directly</li></ul>
+    <div class="wrap hero-layout">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> YOUR LOCAL SERVICES MARKETPLACE</div>
+        <h1>Good people.<br><em>Great work.</em><br>Right nearby.</h1>
+        <p>Find skilled professionals around you. Compare services, read reviews, and connect directly — no middleman.</p>
+        <form id="searchForm" class="search" role="search">
+          <label class="search-field"><span>WHAT DO YOU NEED?</span><select id="category" aria-label="Category"><option value="">All services</option></select></label>
+          <label class="search-field"><span>WHERE?</span><input id="city" list="cities" placeholder="City (e.g. Adama)" aria-label="City" autocomplete="off"></label>
+          <datalist id="cities"></datalist>
+          <button class="search-submit" type="submit" aria-label="Search services">Search <b>→</b></button>
+        </form>
+        <ul class="trust"><li>✓ Free to use</li><li>✓ Customer reviews</li><li>✓ Direct contact</li></ul>
+      </div>
+      <div class="hero-art" aria-label="Local professionals at work">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="art-title"><span class="live-dot"></span> SKILLS AROUND YOU</div>
+        <div class="worker-card worker-main"><div class="worker-icon electrician">⚡</div><div><strong>Electrician</strong><small>Repairs & installations</small></div><span class="verified">✓</span></div>
+        <div class="worker-card worker-left"><div class="worker-icon plumber">🔧</div><div><strong>Plumber</strong><small>Home maintenance</small></div></div>
+        <div class="worker-card worker-right"><div class="worker-icon mechanic">🛠️</div><div><strong>Mechanic</strong><small>Vehicle services</small></div></div>
+        <div class="art-pin">📍 <span>Trusted skills, closer to home</span></div>
+        <div class="art-spark spark-one">✦</div><div class="art-spark spark-two">✳</div>
+      </div>
     </div>
   </section>
 
