@@ -76,16 +76,8 @@
   var fq = el('div', 'nbm-view'); views.faq = fq;
   FAQ.forEach(function (f) { var d = el('details', 'nbm-q'), s = el('summary', null, f[0]); d.appendChild(s); d.appendChild(el('p', null, f[1])); fq.appendChild(d); });
 
-  /* the footer links, moved here. Each one presses the original (hidden) button, so it works as before */
-  var mv = el('div', 'nbm-view'); views.more = mv;
-  Array.prototype.forEach.call(document.querySelectorAll('footer.foot [data-edit], footer.foot [data-info]:not([data-info="about"])'), function (src) {
-    var b = el('button', 'nbm-pill nbm-link', src.textContent); b.type = 'button';
-    b.addEventListener('click', function () { close(); setTimeout(function () { src.click(); }, 50); });
-    mv.appendChild(b);
-  });
-
   var tabBtns = {};
-  [['settings', '⚙️ Settings'], ['about', 'ℹ️ About'], ['faq', '❓ FAQ'], ['more', '📄 More']].forEach(function (t) {
+  [['settings', '⚙️ Settings'], ['about', 'ℹ️ About'], ['faq', '❓ FAQ']].forEach(function (t) {
     var b = el('button', null, t[1]); b.type = 'button'; b.setAttribute('role', 'tab');
     b.addEventListener('click', function () { show(t[0]); }); tabs.appendChild(b); tabBtns[t[0]] = b;
   });
