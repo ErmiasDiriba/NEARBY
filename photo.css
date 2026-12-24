@@ -1,0 +1,11 @@
+/* Profile photos (new file: adds styles only, nothing existing is changed) */
+.avatar{position:relative;overflow:hidden}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--tint,#e1f3f0)}
+.photo-pick{display:grid;grid-template-columns:76px 1fr;gap:0 14px;align-items:center;margin:12px 0}
+.photo-pick[hidden]{display:none}
+.photo-pick label{margin:0}
+.photo-pick small{display:block;margin-top:5px;font-weight:400;color:var(--muted,#5a6c69)}
+.photo-pick .link{grid-column:2;justify-self:start;font-size:.88rem}
+.photo-prev{width:76px;height:76px;border-radius:20px;background:var(--tint,#e1f3f0);border:2px dashed var(--line,#cbd5d3);display:grid;place-items:center;font-size:1.8rem;overflow:hidden}
+.photo-prev img{width:100%;height:100%;object-fit:cover;display:block}
+.photo-pick input[type=file]{padding:9px;font-size:.88rem}

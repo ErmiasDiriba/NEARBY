@@ -2,6 +2,13 @@
 /* Languages: English (default), Amharic, Afaan Oromoo. Each entry is 'English': [Amharic, Oromo]. */
 const LANGS = { en: 'English', am: 'አማርኛ', om: 'Afaan Oromoo' };
 const STRINGS = {
+  "Profile photo (optional)": ["የመገለጫ ፎቶ (አማራጭ)", "Suuraa ofii (filannoo)"],
+  "A clear photo of you or your work. It is shrunk automatically and shown publicly.": ["የእርስዎ ወይም የሥራዎ ግልጽ ፎቶ። በራስ-ሰር ይቀንሳል፤ ለሁሉም ይታያል።", "Suuraa ifa ofii yookaan hojii keessanii. Of eegganno xiqqaata; hunda biratti mul'ata."],
+  "Remove photo": ["ፎቶውን አስወግድ", "Suuraa balleessi"],
+  "Please choose a JPG, PNG or WebP photo.": ["እባክዎ JPG፣ PNG ወይም WebP ፎቶ ይምረጡ።", "Maaloo suuraa JPG, PNG yookaan WebP filadhaa."],
+  "That photo is too large. Please choose one under 15 MB.": ["ፎቶው በጣም ትልቅ ነው። እባክዎ ከ15 ሜባ በታች የሆነ ይምረጡ።", "Suuraan kun baay'ee guddaa dha. Maaloo 15 MB gadi ta'e filadhaa."],
+  "Could not read this photo. Please try another one.": ["ይህን ፎቶ ማንበብ አልተቻለም። እባክዎ ሌላ ይሞክሩ።", "Suuraa kana dubbisuun hin danda'amne. Maaloo kan biraa yaalaa."],
+  "Your business is live, but the photo could not be added.": ["ንግድዎ ታትሟል፣ ነገር ግን ፎቶው አልተጨመረም።", "Daldalli keessan ba'eera, garuu suuraan hin dabalamne."],
   "More services": ["ተጨማሪ አገልግሎቶች", "Tajaajila dabalataa"],
   "Share": ["አጋራ", "Qoodi"],
   "↗ Share": ["↗ አጋራ", "↗ Qoodi"],
