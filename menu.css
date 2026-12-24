@@ -42,3 +42,6 @@ html.nbm-big{font-size:112.5%}
 html.nbm-bigger{font-size:125%}
 @media(max-width:520px){.nbm-panel{width:100vw}}
 @media (prefers-reduced-motion:reduce){.nbm-panel,.nbm-line{animation:none;transition:none}}
+/* phones: keep the header on one line now that the menu button is there */
+@media(max-width:480px){.top .bar{flex-wrap:nowrap}.top .navbtns{flex-wrap:nowrap;gap:6px}.top .navbtns .lang{max-width:7.4em}}
+@media(max-width:340px){.top .navbtns .lang{max-width:5.6em}.top .logo{font-size:1.1rem;gap:5px}}
